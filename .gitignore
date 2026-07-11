@@ -1,0 +1,7 @@
+EJSproject/.env
+EJSproject/node_modules/
+
+ML/venv/
+ML/__pycache__/
+
+EJSproject/weather/

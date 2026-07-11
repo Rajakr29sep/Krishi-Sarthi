@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profit Prediction | Krishi Sarthi</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/navbar.css" />
+    <link rel="stylesheet" href="/css/footer.css" />
+    <link rel="stylesheet" href="/css/profit.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <%- include("partials/navbar") %> <%- include("partials/flash") %>
+
+    <!-- Banner -->
+
+    <section class="page-banner">
+      <h1>💰 Profit Prediction</h1>
+
+      <p>Estimate your expected farming profit before cultivation.</p>
+    </section>
+
+    <!-- Form -->
+
+    <section class="form-section">
+      <div class="form-card">
+        <h2>Enter Farming Details</h2>
+
+        <form id="profitForm" action="/profit" method="POST">
+          <div class="form-group">
+            <label>Crop Name</label>
+
+            <input
+              type="text"
+              id="crop"
+              name="crop"
+              placeholder="Example: Wheat"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>State</label>
+
+            <input
+              type="text"
+              id="state"
+              name="state"
+              placeholder="Example: Haryana"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>District</label>
+
+            <input
+              type="text"
+              id="district"
+              name="district"
+              placeholder="Example: Rohtak"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Land Area (Acres)</label>
+
+            <input type="number" step="0.1" id="land" name="land" required />
+          </div>
+
+          <div class="form-group">
+            <label>Expected Yield (Quintals)</label>
+
+            <input type="number" step="0.1" id="yield" name="yield" required />
+          </div>
+
+          <div class="form-group">
+            <label>Market Price (₹/Quintal)</label>
+
+            <div class="input-group">
+              <input type="number" id="price" name="price" required />
+
+              <button type="button" id="fetchPrice" class="btn btn-success">
+                <i class="fas fa-sync-alt"></i>
+
+                Live Price
+              </button>
+            </div>
+
+            <small class="text-success">
+              Current Live Price:
+
+              <span id="livePrice"> ₹0 </span>
+            </small>
+          </div>
+          <button id="downloadOfficialData" class="btn btn-success">
+            <i class="fas fa-download"></i>
+            Download Official Mandi Dataset
+          </button>
+          <div id="marketInfo" class="text-center"></div>
+          <br />
+          <div class="form-group">
+            <label>Total Estimated Cost (₹)</label>
+
+            <input type="number" id="cost" name="cost" required />
+          </div>
+
+          <button type="submit" class="btn" id="fetchPriceBtn">
+            Calculate Profit
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Result -->
+
+    <section class="form-section" id="resultSection">
+      <div class="result-card">
+        <h3>Estimated Result</h3>
+
+        <p>
+          <strong>Total Revenue:</strong>
+
+          <span id="revenueResult"> ₹0 </span>
+        </p>
+
+        <p>
+          <strong>Total Cost:</strong>
+
+          <span id="costResult"> ₹0 </span>
+        </p>
+
+        <p>
+          <strong>Estimated Profit:</strong>
+
+          <span id="profitResult"> ₹0 </span>
+        </p>
+
+        <p>
+          <strong>ROI:</strong>
+
+          <span id="roiResult"> 0% </span>
+        </p>
+
+        <p>
+          <strong>Profit Per Acre:</strong>
+
+          <span id="acreResult"> ₹0 </span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+
+    <section class="features">
+      <h2>Why Use Profit Prediction?</h2>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <i class="fas fa-chart-line"></i>
+
+          <h3>Better Planning</h3>
+
+          <p>Estimate earnings before cultivation.</p>
+        </div>
+
+        <div class="feature-card">
+          <i class="fas fa-coins"></i>
+
+          <h3>Financial Decisions</h3>
+
+          <p>Compare expenses and expected income.</p>
+        </div>
+
+        <div class="feature-card">
+          <i class="fas fa-seedling"></i>
+
+          <h3>Increase Profit</h3>
+
+          <p>Select crops that provide better returns.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tips -->
+
+    <section class="features">
+      <h2>Profit Improvement Tips</h2>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>🌱 Choose Suitable Crops</h3>
+
+          <p>Select crops according to soil and climate.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>💧 Reduce Water Wastage</h3>
+
+          <p>Use efficient irrigation methods.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>📈 Sell at Right Time</h3>
+
+          <p>Monitor market prices before selling.</p>
+        </div>
+      </div>
+    </section>
+
+    <%- include("partials/footer") %>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="/js/main.js"></script>
+
+    <script src="/js/profit.js"></script>
+  </body>
+</html>
